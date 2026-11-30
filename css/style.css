@@ -228,7 +228,7 @@ header.nav.scrolled{border-bottom-color:var(--line)}
 .coin-shadow{position:absolute;bottom:13%;left:31%;right:31%;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);animation:shadowb 4s ease-in-out infinite}
 @keyframes shadowb{50%{transform:scaleX(.82);opacity:.6}}
 .coin-tilt{position:relative;z-index:2;width:58%;aspect-ratio:1;padding:0;border-radius:50%;transform-style:preserve-3d;transform:rotateX(calc(var(--py) * -14deg)) rotateY(calc(var(--px) * 20deg));animation:floaty 4s ease-in-out infinite}
-@keyframes floaty{50%{translate:0 -8px}}
+@keyframes floaty{50%{translate:0 -16px}}
 .coin{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--flip,0deg));transition:transform 1.3s cubic-bezier(.65,-.2,.25,1.2)}
 .coin .face{position:absolute;inset:0;border-radius:50%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 1px var(--rd-line)}
 .coin .face img{width:100%;height:100%}
@@ -651,6 +651,35 @@ header.nav{background:color-mix(in srgb,var(--bg) 94%,transparent)}
   .scan{display:none}
 }
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* Section animations: one-shot on scroll-in or on interaction, transform/opacity only */
+/* map: card zooms in, info panel slides when a place changes */
+.map-card[data-reveal].in{animation:map-in .9s var(--ease-out) var(--d,0ms) backwards}
+@keyframes map-in{from{opacity:0;scale:.94;translate:0 24px}}
+.map-info.swap{animation:info-swap .45s var(--ease-out)}
+@keyframes info-swap{from{opacity:0;translate:-10px 0}}
+/* tech stack: core pulse back on, skill cards slide in from the left */
+.core-wave{display:block!important;animation:wave 3.4s cubic-bezier(.2,.6,.3,1) infinite!important}
+.sk-cat[data-reveal].in{animation:slide-in .7s var(--ease-out) var(--d,0ms) backwards}
+@keyframes slide-in{from{opacity:0;translate:-28px 0}}
+.sk-cat .chip:hover{transform:translateY(-3px) scale(1.06)}
+/* things I've shipped: cards rise with a slight tilt, feature mock pops */
+.build[data-reveal].in,.feature[data-reveal].in{animation:rise .8s var(--ease-out) var(--d,0ms) backwards}
+@keyframes rise{from{opacity:0;translate:0 40px;rotate:-1.2deg}}
+.feature[data-reveal].in .mock{animation:pop .9s .25s var(--ease-out) backwards}
+@keyframes pop{from{opacity:0;scale:.85}}
+/* proof of work: timeline entries slide from the right, node pops when lit, certs flip up */
+.ev-wrap[data-reveal].in{animation:slide-r .7s var(--ease-out) var(--d,0ms) backwards}
+@keyframes slide-r{from{opacity:0;translate:28px 0}}
+.ev-wrap.lit .tl-node{animation:node-pop .5s var(--ease-spring) backwards}
+@keyframes node-pop{from{scale:0}}
+#panel-cert .cert{animation:cert-up .6s var(--ease-out) backwards}
+#panel-cert .cert:nth-child(2){animation-delay:.08s}#panel-cert .cert:nth-child(3){animation-delay:.16s}
+#panel-cert .cert:nth-child(4){animation-delay:.24s}#panel-cert .cert:nth-child(5){animation-delay:.32s}
+@keyframes cert-up{from{opacity:0;translate:0 24px;rotate:x 18deg}}
+.ev:hover{translate:0 -4px}
+.ev{transition:translate .4s var(--ease-out),border-color .35s}
+@media (prefers-reduced-motion: reduce){.core-wave{display:none!important}}
 
 /* Print / Save as PDF */
 @media print{

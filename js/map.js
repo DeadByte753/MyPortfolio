@@ -581,6 +581,7 @@ function showPlace(p){
 }
 function select(id){
   interrupt(); selected=id; showPlace(byId[id]);
+  el.info.classList.remove("swap"); void el.info.offsetWidth; el.info.classList.add("swap");
   flyTo(viewOf(id)); kick();
 }
 var lastBar="";
