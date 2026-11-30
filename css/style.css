@@ -654,31 +654,93 @@ header.nav{background:color-mix(in srgb,var(--bg) 94%,transparent)}
 
 /* Section animations: one-shot on scroll-in or on interaction, transform/opacity only */
 /* map: card zooms in, info panel slides when a place changes */
-.map-card[data-reveal].in{animation:map-in .9s var(--ease-out) var(--d,0ms) backwards}
-@keyframes map-in{from{opacity:0;scale:.94;translate:0 24px}}
-.map-info.swap{animation:info-swap .45s var(--ease-out)}
-@keyframes info-swap{from{opacity:0;translate:-10px 0}}
-/* tech stack: core pulse back on, skill cards slide in from the left */
+/* map: opens like a radar scope (circle wipe from the center), then the info panel and
+   place buttons settle in; switching places slides the panel text */
+.map-card[data-reveal].in{animation:map-open 1.3s var(--ease-out) var(--d,0ms) backwards}
+@keyframes map-open{0%{opacity:0;clip-path:circle(0% at 50% 50%)}25%{opacity:1}100%{clip-path:circle(75% at 50% 50%)}}
+.map-card[data-reveal].in .map-info{animation:info-in .8s .55s var(--ease-out) backwards}
+@keyframes info-in{from{opacity:0;translate:-16px 0}}
+.map-card[data-reveal].in .mi-places button{animation:chip-in .6s var(--ease-spring) backwards}
+.map-card[data-reveal].in .mi-places button:nth-child(1){animation-delay:.8s}
+.map-card[data-reveal].in .mi-places button:nth-child(2){animation-delay:.88s}
+.map-card[data-reveal].in .mi-places button:nth-child(3){animation-delay:.96s}
+@keyframes chip-in{from{opacity:0;scale:.7}}
+.map-info.swap #miName,.map-info.swap #miDesc,.map-info.swap #miCoords{animation:text-swap .55s var(--ease-out) backwards}
+.map-info.swap #miCoords{animation-delay:.05s}.map-info.swap #miDesc{animation-delay:.1s}
+@keyframes text-swap{from{opacity:0;translate:0 8px}}
+
+/* tech stack: cards glide in with a small 3D turn; chips lift on hover; core keeps a soft pulse */
 .core-wave{display:block!important;animation:wave 3.4s cubic-bezier(.2,.6,.3,1) infinite!important}
-.sk-cat[data-reveal].in{animation:slide-in .7s var(--ease-out) var(--d,0ms) backwards}
-@keyframes slide-in{from{opacity:0;translate:-28px 0}}
-.sk-cat .chip:hover{transform:translateY(-3px) scale(1.06)}
-/* things I've shipped: cards rise with a slight tilt, feature mock pops */
-.build[data-reveal].in,.feature[data-reveal].in{animation:rise .8s var(--ease-out) var(--d,0ms) backwards}
-@keyframes rise{from{opacity:0;translate:0 40px;rotate:-1.2deg}}
-.feature[data-reveal].in .mock{animation:pop .9s .25s var(--ease-out) backwards}
-@keyframes pop{from{opacity:0;scale:.85}}
-/* proof of work: timeline entries slide from the right, node pops when lit, certs flip up */
-.ev-wrap[data-reveal].in{animation:slide-r .7s var(--ease-out) var(--d,0ms) backwards}
-@keyframes slide-r{from{opacity:0;translate:28px 0}}
-.ev-wrap.lit .tl-node{animation:node-pop .5s var(--ease-spring) backwards}
+.sk-cat[data-reveal].in{animation:sk-in .9s var(--ease-out) var(--d,0ms) backwards}
+@keyframes sk-in{from{opacity:0;transform:perspective(900px) translateX(-36px) rotateY(10deg)}}
+.orbit-card[data-reveal].in{animation:orbit-in 1.1s var(--ease-out) var(--d,0ms) backwards}
+@keyframes orbit-in{from{opacity:0;scale:.9;rotate:-8deg}}
+.sk-cat .chip:hover{transform:translateY(-3px) scale(1.05);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+
+/* things I've shipped: cards rise and settle, the photo inside eases from a gentle zoom */
+.build[data-reveal].in,.feature[data-reveal].in{animation:rise 1s var(--ease-out) var(--d,0ms) backwards}
+@keyframes rise{from{opacity:0;translate:0 48px;scale:.97}}
+.build[data-reveal].in .ph img{animation:img-settle 1.4s var(--ease-out) var(--d,0ms) backwards}
+@keyframes img-settle{from{scale:1.18}}
+.feature[data-reveal].in .mock{animation:mock-in 1.1s .3s var(--ease-out) backwards}
+@keyframes mock-in{from{opacity:0;translate:0 30px;rotate:4deg}}
+.feature[data-reveal].in .tag{animation:chip-in .5s var(--ease-spring) backwards}
+.feature[data-reveal].in .tag:nth-child(2){animation-delay:.08s}
+
+/* proof of work: entries slide in beside the timeline, each dot pops with a ripple as the
+   beam reaches it, and certificates flip up in a wave when their tab opens */
+.ev-wrap[data-reveal].in{animation:ev-in .9s var(--ease-out) var(--d,0ms) backwards}
+@keyframes ev-in{from{opacity:0;translate:40px 0}}
+.ev-wrap.lit .tl-node{animation:node-pop .55s var(--ease-spring) backwards}
 @keyframes node-pop{from{scale:0}}
-#panel-cert .cert{animation:cert-up .6s var(--ease-out) backwards}
-#panel-cert .cert:nth-child(2){animation-delay:.08s}#panel-cert .cert:nth-child(3){animation-delay:.16s}
-#panel-cert .cert:nth-child(4){animation-delay:.24s}#panel-cert .cert:nth-child(5){animation-delay:.32s}
-@keyframes cert-up{from{opacity:0;translate:0 24px;rotate:x 18deg}}
-.ev:hover{translate:0 -4px}
-.ev{transition:translate .4s var(--ease-out),border-color .35s}
+.ev-wrap.lit .tl-node::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--accent);opacity:0;animation:node-ripple .9s .1s ease-out}
+@keyframes node-ripple{from{opacity:.9;scale:1}to{opacity:0;scale:3}}
+.ev{transition:translate .5s var(--ease-out),border-color .35s,box-shadow .5s var(--ease-out)}
+.ev:hover{translate:4px -3px;border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+#panel-cert .cert{animation:cert-up .8s var(--ease-out) backwards}
+#panel-cert .cert:nth-child(2){animation-delay:.07s}#panel-cert .cert:nth-child(3){animation-delay:.14s}
+#panel-cert .cert:nth-child(4){animation-delay:.21s}#panel-cert .cert:nth-child(5){animation-delay:.28s}
+@keyframes cert-up{from{opacity:0;transform:perspective(900px) translateY(30px) rotateX(22deg)}}
+.panel{animation:panelin .5s var(--ease-out)}
+
+/* Ambient movement: slow, looping, transform/opacity only. Sections off screen get
+   .idle from main.js, which pauses every loop inside them so nothing burns frames unseen. */
+.block.idle *,.block.idle *::before,.block.idle *::after{animation-play-state:paused!important}
+
+/* map: a radar sweep circles the map, a faint scan line drifts down it */
+.map-card::before{content:"";position:absolute;z-index:1;left:50%;top:50%;width:160%;aspect-ratio:1;margin:-80% 0 0 -80%;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 300deg,color-mix(in srgb,var(--map-acc) 10%,transparent) 345deg,color-mix(in srgb,var(--map-acc) 26%,transparent) 359.5deg,transparent 360deg);
+  border-radius:50%;animation:spin 9s linear infinite}
+.map-card::after{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:30%;pointer-events:none;
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--map-acc) 7%,transparent) 90%,color-mix(in srgb,var(--map-acc) 22%,transparent));
+  animation:map-scan 6s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes map-scan{from{translate:0 -100%}to{translate:0 340%}}
+.map-card .map-info,.map-card .map-ctrl,.map-card .map-hud,.map-card .map-hint{z-index:2}
+
+/* tech stack: each skill icon bobs on its own rhythm */
+.sk-cat .skill-ico{animation:bob-y 3.6s ease-in-out infinite}
+.sk-cat:nth-child(2) .skill-ico{animation-delay:-.7s}.sk-cat:nth-child(3) .skill-ico{animation-delay:-1.4s}
+.sk-cat:nth-child(4) .skill-ico{animation-delay:-2.1s}.sk-cat:nth-child(5) .skill-ico{animation-delay:-2.8s}
+@keyframes bob-y{0%,100%{translate:0 0}50%{translate:0 -5px}}
+
+/* things I've shipped: the app mock floats, project photos drift slowly (Ken Burns) */
+.mock{animation:mock-float 5s ease-in-out infinite}
+@keyframes mock-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.build .ph img{animation:kenburns 14s ease-in-out infinite alternate}
+.build:nth-child(2) .ph img{animation-delay:-7s}
+@keyframes kenburns{from{scale:1;translate:0 0}to{scale:1.08;translate:-2% -1%}}
+.build .rank{animation:rank-glow 2.8s ease-in-out infinite}
+@keyframes rank-glow{50%{border-color:rgba(255,45,60,.95)}}
+
+/* proof of work: a light pulse travels down the timeline, lit dots keep rippling */
+.timeline::after{content:"";position:absolute;left:12px;top:0;width:5px;height:60px;border-radius:3px;pointer-events:none;
+  background:linear-gradient(180deg,transparent,var(--accent),transparent);opacity:.85;animation:tl-run 4.5s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes tl-run{0%{top:0;opacity:0}10%{opacity:.85}90%{opacity:.85}100%{top:calc(100% - 60px);opacity:0}}
+.ev-wrap.lit .tl-node::after{animation:node-ripple 2.4s ease-out infinite}
+.ev-wrap:nth-child(odd).lit .tl-node::after{animation-delay:-1.2s}
+#panel-cert .cert .ph img{animation:kenburns 16s ease-in-out infinite alternate}
+@media (max-width:640px){.timeline::after{left:6px}}
+@media (prefers-reduced-motion: reduce){.map-card::before,.map-card::after,.timeline::after{display:none}}
 @media (prefers-reduced-motion: reduce){.core-wave{display:none!important}}
 
 /* Print / Save as PDF */

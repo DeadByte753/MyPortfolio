@@ -495,4 +495,12 @@ clock(); setInterval(clock, 1000);
   },{threshold:.4}).observe(log);
 })();
 
+/* ---------- pause ambient loops in sections that are off screen ---------- */
+if("IntersectionObserver" in window){
+  var idleIO = new IntersectionObserver(function(es){
+    es.forEach(function(en){ en.target.classList.toggle("idle", !en.isIntersecting); });
+  },{rootMargin:"100px 0px"});
+  $$("section.block").forEach(function(s){ s.classList.add("idle"); idleIO.observe(s); });
+}
+
 })();
