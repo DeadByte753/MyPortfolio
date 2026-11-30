@@ -639,7 +639,7 @@ header.nav{background:color-mix(in srgb,var(--bg) 94%,transparent)}
 .map-info,.map-ctrl button,.hud-tag,.rank,.modal{backdrop-filter:none;-webkit-backdrop-filter:none}
 .map-info{background:color-mix(in srgb,var(--bg) 92%,transparent)}
 .logo-mark::after,.scan,.ring,.r-ticks,.r-pulse,.r-links path,.r-nodes .halo,.r-dust i,.r-hud b,
-.chip-float,.coin-glow,.coin-shadow,.coin-tilt,.coin .face::after,.learn-row i,.status i,.cx-live em,
+.chip-float,.coin-glow,.coin .face::after,.learn-row i,.status i,.cx-live em,
 .core-wave,.contact::before{animation:none!important}
 .scan,.r-dust,.core-wave{display:none}
 .r-pulse{opacity:.25}
