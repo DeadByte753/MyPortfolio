@@ -10,7 +10,7 @@
   --amber:#D4D4DC; --amber-soft:rgba(255,255,255,.06); --ok:#5CD69C;
   --on-accent:#050304; --shadow:0 24px 60px -28px rgba(0,0,0,.8);
   --glow:0 0 0 1px rgba(255,45,60,.35),0 10px 40px -12px rgba(255,45,60,.35);
-  --blur:blur(14px) saturate(1.2);
+  --blur:none;
   --f-display:"Geist","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-body:"Geist","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -267,8 +267,8 @@ section.block{padding-block:110px 40px}
 /* Reveal runs as an animation (not a transition) so it never fights a card's own
    hover/tilt transitions — previously .card's transition overrode it and cards just popped in. */
 [data-reveal].pending{opacity:0}
-[data-reveal].in{animation:reveal-in 1s var(--ease-out) var(--d,0ms) backwards}
-@keyframes reveal-in{from{opacity:0;translate:0 32px;scale:.97;filter:blur(6px)}}
+[data-reveal].in{animation:reveal-in .6s var(--ease-out) var(--d,0ms) backwards}
+@keyframes reveal-in{from{opacity:0;translate:0 20px}}
 
 /* about */
 .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
@@ -397,7 +397,8 @@ section.block{padding-block:110px 40px}
 .sk-cat{padding:22px 22px 20px;display:grid;gap:16px;cursor:pointer;transition:transform .45s cubic-bezier(.2,.9,.2,1),border-color .3s,opacity .8s}
 .sk-cat:hover{transform:translateX(6px)}
 .sk-cat.on,.sk-cat.peek{border-color:transparent;transform:translateX(10px)}
-.sk-cat .bb{position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a),transparent 0 65%,color-mix(in srgb,var(--accent) 80%,transparent) 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;animation:rot 2.6s linear infinite;pointer-events:none}
+.sk-cat .bb{position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a),transparent 0 65%,color-mix(in srgb,var(--accent) 80%,transparent) 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
+.sk-cat.on .bb,.sk-cat.peek .bb{animation:rot 2.6s linear infinite}
 .sk-cat.on .bb,.sk-cat.peek .bb{opacity:1}
 .sk-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center}
 .sk-row h3{font-size:1.15rem;font-weight:600;letter-spacing:-.02em}
@@ -631,6 +632,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 .toast{transition:transform .55s var(--ease-spring)}
 .to-top{transition:opacity .35s,transform .5s var(--ease-spring)}
 .cx-log .ln{transition:opacity .3s,translate .4s var(--ease-out)}.cx-log .ln:not(.on){translate:-6px 0}
+
+/* Performance: keep only a few cheap transform-based loops (radar sweep, skill orbit,
+   marquee, carets). Everything else that looped forever or blurred the backdrop is off. */
+header.nav{background:color-mix(in srgb,var(--bg) 94%,transparent)}
+.map-info,.map-ctrl button,.hud-tag,.rank,.modal{backdrop-filter:none;-webkit-backdrop-filter:none}
+.map-info{background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.logo-mark::after,.scan,.ring,.r-ticks,.r-pulse,.r-links path,.r-nodes .halo,.r-dust i,.r-hud b,
+.chip-float,.coin-glow,.coin-shadow,.coin-tilt,.coin .face::after,.learn-row i,.status i,.cx-live em,
+.core-wave,.contact::before{animation:none!important}
+.scan,.r-dust,.core-wave{display:none}
+.r-pulse{opacity:.25}
+.r-nodes .halo{opacity:0}
+.coin-glow{filter:none;background:radial-gradient(circle,color-mix(in srgb,var(--rd) 55%,transparent) 0%,transparent 66%)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   html{scroll-behavior:auto}

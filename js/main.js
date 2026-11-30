@@ -168,7 +168,9 @@ if(FINE && !RM){
   var cur = $("#cursor"), cx=innerWidth/2, cy=innerHeight/2, tx=cx, ty=cy;
   addEventListener("mousemove", function(e){ tx=e.clientX; ty=e.clientY; cur.classList.add("on"); });
   document.addEventListener("mouseleave", function(){ cur.classList.remove("on"); });
-  (function f(){ cx+=(tx-cx)*.2; cy+=(ty-cy)*.2; cur.style.transform="translate("+cx+"px,"+cy+"px)"; requestAnimationFrame(f); })();
+  var curRaf=0;
+  function f(){ cx+=(tx-cx)*.2; cy+=(ty-cy)*.2; cur.style.transform="translate("+cx+"px,"+cy+"px)"; curRaf = (Math.abs(tx-cx)>.3||Math.abs(ty-cy)>.3) ? requestAnimationFrame(f) : 0; }
+  addEventListener("mousemove", function(){ if(!curRaf) curRaf=requestAnimationFrame(f); }, {passive:true});
   document.addEventListener("mouseover", function(e){ cur.classList.toggle("big", !!e.target.closest("a,button,.chip,[data-lb]")); });
 
   $$(".mag").forEach(function(b){
@@ -441,12 +443,13 @@ clock(); setInterval(clock, 1000);
 /* ---------- hero dot field ---------- */
 (function(){
   var cv = $("#field"), ctx = cv.getContext("2d"), paths = [], W, H, dpr, mx=-999, my=-999, run=true, col, acc;
-  function size(){ dpr=Math.min(2,devicePixelRatio||1); W=cv.offsetWidth; H=cv.offsetHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); colors(); draw(performance.now()); }
+  function size(){ dpr=Math.min(2,devicePixelRatio||1); W=cv.offsetWidth; H=cv.offsetHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); colors(); draw(0); }
   function colors(){ col=cssVar("--dot"); acc=cssVar("--accent"); }
-  themeListeners.push(function(){ colors(); draw(performance.now()); });
+  themeListeners.push(function(){ colors(); draw(0); });
   var hero = $(".hero");
-  hero.addEventListener("mousemove", function(e){ var r=cv.getBoundingClientRect(); mx=e.clientX-r.left; my=e.clientY-r.top; });
-  hero.addEventListener("mouseleave", function(){ mx=my=-999; });
+  var fRaf=0; function redraw(){ if(!fRaf) fRaf=requestAnimationFrame(function(){ fRaf=0; draw(0); }); }
+  hero.addEventListener("mousemove", function(e){ var r=cv.getBoundingClientRect(); mx=e.clientX-r.left; my=e.clientY-r.top; redraw(); }, {passive:true});
+  hero.addEventListener("mouseleave", function(){ mx=my=-999; redraw(); });
   function draw(t){
     ctx.clearRect(0,0,W,H);
     var s = W<600 ? 22 : 28;
@@ -471,12 +474,8 @@ clock(); setInterval(clock, 1000);
     }
     ctx.globalAlpha = 1;
   }
-  function loop(t){ if(run) draw(t); requestAnimationFrame(loop); }
+  // static field: redraws only on hover/resize/theme instead of every frame
   addEventListener("resize", size); size();
-  if(!RM){
-    if("IntersectionObserver" in window) new IntersectionObserver(function(e){ run = e[0].isIntersecting; }).observe(cv);
-    requestAnimationFrame(loop);
-  }
 })();
 
 /* ---------- contact: secure-channel handshake ---------- */

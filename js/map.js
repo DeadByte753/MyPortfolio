@@ -34,8 +34,8 @@ var PLACES = [
     desc:"My hometown in northern Panay, about 10 km from campus." },
   { id:"campus", ll:[122.3777, 11.7032], tag:"Campus", name:"Aklan State University – Kalibo", short:"ASU Kalibo", sub:"Campus",
     desc:"Where I study BS Information Technology, majoring in Instructional System Technology." },
-  { id:"iloilo", ll:[122.5621, 10.7202], tag:"Competitions", name:"Iloilo City", short:"Iloilo City", sub:"HackForGov 5 · RSC 2026",
-    desc:"HackForGov 5 regional round with Team CyberGuild (Top 5, Oct 2026), and the Ready, Spark, Charge energy hackathon (May 2026)." }
+  { id:"iloilo", ll:[122.5621, 10.7202], tag:"Competitions", name:"Iloilo City", short:"Iloilo City", sub:"HackForGov 5 · KomsaiHack · RSC 2026",
+    desc:"HackForGov 5 regional round with Team CyberGuild (Top 5, Oct 2026), KomsaiHack 2026: RiskReady at UP Visayas with Team Tabang (Top 6), and the Ready, Spark, Charge energy hackathon (May 2026)." }
 ];
 var byId = {};
 PLACES.forEach(function(p){ p.x = wx(p.ll[0]); p.y = wy(p.ll[1]); byId[p.id] = p; });
@@ -565,7 +565,7 @@ function drawWaiting(now){
 function frame(now){
   raf=0; if(!W) return;
   step(now);
-  var busy = anim || vel || drag || pinch, live = !RM && visible && !document.hidden;
+  var busy = anim || vel || drag || pinch, live = !RM && visible && !document.hidden && mx>=0; // idle map stays still
   if(busy || dirty || (live && (now-lastDraw>=31 || mx>=0))){ render(now); lastDraw=now; dirty=false; }
   if(busy || live) kick(true);
 }
