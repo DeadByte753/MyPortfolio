@@ -645,7 +645,7 @@ header.nav{background:color-mix(in srgb,var(--bg) 94%,transparent)}
 .contact::before{--a:0deg;transform-origin:70% 30%;animation:spin 20s linear infinite!important}
 .coin-glow{filter:none;background:radial-gradient(circle,color-mix(in srgb,var(--rd) 55%,transparent) 0%,transparent 66%)}
 @media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  :not(#boot *),:not(#boot *)::before,:not(#boot *)::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   html{scroll-behavior:auto}
   .scan{display:none}
 }
@@ -767,13 +767,125 @@ h2.split em .ch,h2.split .hl .ch{animation:ch-wave 3.2s ease-in-out infinite;ani
 @media (prefers-reduced-motion: reduce){.map-card::before,.map-card::after,.timeline::after{display:none}}
 @media (prefers-reduced-motion: reduce){.core-wave{display:none!important}}
 
+/* =====================================================================
+   Boot intro (#boot in index.html). Timeline, all CSS:
+   0.05s logo types · 0.45–1.6s log lines + load bar · 1.7s ACCESS GRANTED glitch
+   then main.js adds .open: UI fades, a red seam flashes across the middle and the
+   two halves slide apart like blast doors while the hero animates in behind them.
+   ===================================================================== */
+#boot{display:none;position:fixed;inset:0;z-index:200;color:#E9E9EE;font:500 .8rem/1.5 var(--f-mono);cursor:pointer;user-select:none;-webkit-user-select:none}
+html.boot #boot,#boot.open{display:block}
+html.boot{overflow:hidden}
+#boot.open{pointer-events:none}
+.bt-half{position:absolute;left:0;right:0;height:50.5%;background:#060608}
+.bt-t{top:0}.bt-b{bottom:0}
+.bt-t::after,.bt-b::after{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(255,45,60,.55);box-shadow:0 0 18px rgba(255,45,60,.6);opacity:0}
+.bt-t::after{bottom:0}.bt-b::after{top:0}
+.bt-ui{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:max(18px,env(safe-area-inset-top,0px)) clamp(18px,4vw,40px) max(18px,env(safe-area-inset-bottom,0px));overflow:hidden;
+  background:radial-gradient(ellipse 60% 50% at 50% 55%,rgba(255,45,60,.10),transparent 70%),
+    linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px) 0 0/48px 48px}
+.bt-ui::before{content:"";position:absolute;left:0;right:0;top:0;height:22vh;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(255,45,60,.07) 80%,rgba(255,90,100,.22));animation:bt-scan 1.9s .1s cubic-bezier(.5,0,.5,1) both}
+@keyframes bt-scan{from{translate:0 -25vh}to{translate:0 110vh}}
+.bt-ui::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+.bt-row{display:flex;justify-content:space-between;gap:16px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#6A6A76;animation:bt-fade .5s both}
+.bt-row:last-child{animation-delay:.2s}
+.bt-skip{animation:blink 1.1s steps(1) infinite;white-space:nowrap}
+.bt-tap{display:none}
+@media (pointer:coarse){.bt-key{display:none}.bt-tap{display:inline}}
+@media (max-width:600px){.bt-row:last-child > span:first-child{display:none}.bt-row:last-child{justify-content:flex-end}}
+@keyframes bt-fade{from{opacity:0}}
+.bt-core{position:relative;align-self:center;justify-self:center;width:min(500px,100%);display:grid;gap:16px}
+.bt-core::before,.bt-core::after{content:"";position:absolute;width:16px;height:16px;border:1px solid rgba(255,45,60,.7);animation:bt-fade .4s .15s both}
+.bt-core::before{left:-20px;top:-16px;border-right:0;border-bottom:0}
+.bt-core::after{right:-20px;bottom:-18px;border-left:0;border-top:0}
+.bt-logo{font:700 clamp(2.3rem,9vw,4rem)/1 var(--f-mono);letter-spacing:-.05em;color:#fff;white-space:nowrap;clip-path:inset(0 100% 0 0);animation:bt-type .45s .05s steps(10,end) forwards}
+.bt-logo small{font-size:.42em;letter-spacing:0;color:#FF2D3C}
+.bt-logo::after{content:"_";color:#FF2D3C;animation:blink .8s steps(1) infinite}
+@keyframes bt-type{to{clip-path:inset(0 -10% 0 0)}}
+.bt-log{display:grid;gap:3px;margin-top:6px}
+.bt-log .ln{margin:0;display:flex;align-items:baseline;gap:8px;white-space:nowrap;color:#8B8B96;font-size:clamp(.7rem,2.6vw,.8rem);clip-path:inset(0 100% 0 0);animation:bt-type .3s calc(.45s + var(--n)*.28s) steps(26,end) forwards}
+.bt-log b{color:#FF2D3C;font-weight:500}
+.bt-log .ln:last-child{color:#E9E9EE}.bt-log .ln:last-child b{color:#5CD69C}
+.bt-log .dt{flex:1;min-width:20px;border-bottom:1px dotted rgba(255,255,255,.16);translate:0 -.25em}
+.bt-log i{font-style:normal;color:#5CD69C;opacity:0;animation:bt-ok .25s calc(.75s + var(--n)*.28s) steps(2) forwards}
+@keyframes bt-ok{to{opacity:1}}
+@property --bt-p{syntax:"<integer>";inherits:false;initial-value:0}
+.bt-bar{position:relative;height:2px;margin:10px 0 18px;background:rgba(255,255,255,.08)}
+.bt-bar::before{content:"SYS.LOAD";position:absolute;left:0;top:9px;font-size:.62rem;letter-spacing:.16em;color:#55555F}
+.bt-bar i{position:absolute;inset:0;background:#FF2D3C;box-shadow:0 0 12px #FF2D3C;transform-origin:0 50%;transform:scaleX(0);animation:bt-fill 1.25s .4s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes bt-fill{to{transform:scaleX(1)}}
+.bt-pct{position:absolute;right:0;top:9px;font-size:.62rem;letter-spacing:.1em;color:#8B8B96;counter-reset:btp var(--bt-p);animation:bt-pct 1.25s .4s cubic-bezier(.65,0,.35,1) forwards}
+.bt-pct::after{content:counter(btp) "%"}
+@keyframes bt-pct{to{--bt-p:100}}
+.bt-grant{position:relative;justify-self:start;font:800 clamp(1.4rem,5.4vw,2.3rem)/1 var(--f-display);letter-spacing:.14em;color:#FF2D3C;text-shadow:0 0 22px rgba(255,45,60,.55);opacity:0;animation:grant-in .55s 1.7s linear forwards}
+@keyframes grant-in{0%{opacity:0}12%{opacity:1}22%{opacity:.15}34%{opacity:1}46%{opacity:.35}58%,100%{opacity:1}}
+.bt-grant::before,.bt-grant::after{content:attr(data-t);position:absolute;inset:0;mix-blend-mode:screen;clip-path:inset(0 0 100% 0)}
+.bt-grant::before{color:#3DF5FF;animation:bt-glitch .55s 1.7s steps(1) both}
+.bt-grant::after{color:#FFF;animation:bt-glitch-2 .55s 1.75s steps(1) both}
+@keyframes bt-glitch-2{0%{clip-path:inset(70% 0 8% 0);translate:4px 0}20%{clip-path:inset(6% 0 74% 0);translate:-5px 0}40%{clip-path:inset(46% 0 30% 0);translate:3px 0}60%{clip-path:inset(20% 0 62% 0);translate:-4px 0}80%{clip-path:inset(84% 0 2% 0);translate:2px 0}100%{clip-path:inset(0 0 100% 0);translate:0 0}}
+@keyframes bt-glitch{0%{clip-path:inset(12% 0 64% 0);translate:-5px 0}20%{clip-path:inset(58% 0 14% 0);translate:4px 0}40%{clip-path:inset(30% 0 42% 0);translate:-3px 0}60%{clip-path:inset(78% 0 4% 0);translate:5px 0}80%{clip-path:inset(4% 0 82% 0);translate:-2px 0}100%{clip-path:inset(0 0 100% 0);translate:0 0}}
+.bt-seam{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#FF2D3C;box-shadow:0 0 16px 2px rgba(255,45,60,.85),0 0 70px 8px rgba(255,45,60,.35);transform:scaleX(0);opacity:0}
+/* opening */
+#boot.open .bt-ui{animation:bt-ui-out .35s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes bt-ui-out{to{opacity:0;scale:1.04}}
+#boot.open .bt-seam{animation:bt-seam .95s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes bt-seam{0%{transform:scaleX(0);opacity:1}32%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+#boot.open .bt-t::after,#boot.open .bt-b::after{opacity:1;transition:opacity .2s .3s}
+#boot.open .bt-t{animation:bt-door-t .85s .32s cubic-bezier(.77,0,.18,1) forwards}
+#boot.open .bt-b{animation:bt-door-b .85s .32s cubic-bezier(.77,0,.18,1) forwards}
+@keyframes bt-door-t{to{transform:translateY(-102%)}}
+@keyframes bt-door-b{to{transform:translateY(102%)}}
+
+/* hero entrance: html.booted is set on every load (after the intro, or right away) */
+.hero h1 .l1{display:block}
+html.boot .hero h1 .l2 .fill{animation:none}
+html.booted header.nav{animation:hero-drop .8s .3s var(--ease-out) backwards}
+html.booted .hero .status{animation:hero-in .8s .38s var(--ease-out) backwards}
+html.booted .hero h1 .l1,html.booted .hero h1 .l2{animation:hero-line 1s .46s var(--ease-out) backwards}
+html.booted .hero h1 .l2{animation-delay:.56s}
+html.booted .hero h1 .l2 .fill{animation:fillin-b 1.4s 1.15s cubic-bezier(.7,0,.2,1) forwards}
+html.booted .hero .role{animation:hero-in .8s .68s var(--ease-out) backwards}
+html.booted .hero .intro{animation:hero-in .8s .76s var(--ease-out) backwards}
+html.booted .hero .intro + .intro{animation-delay:.82s}
+html.booted .hero .cta .btn{animation:hero-in .7s .9s var(--ease-out) backwards}
+html.booted .hero .cta .btn:nth-child(2){animation-delay:.96s}
+html.booted .hero .cta .btn:nth-child(3){animation-delay:1.02s}
+html.booted .hero .stat{animation:hero-in .7s 1.08s var(--ease-out) backwards}
+html.booted .hero .stat:nth-child(2){animation-delay:1.14s}
+html.booted .hero .stat:nth-child(3){animation-delay:1.2s}
+html.booted .hero .stat:nth-child(4){animation-delay:1.26s}
+html.booted .hero .coin-stage{animation:hero-stage 1.5s .42s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes hero-in{from{opacity:0;translate:0 22px}}
+@keyframes hero-drop{from{opacity:0;translate:0 -100%}}
+@keyframes hero-line{from{opacity:0;translate:0 .5em;clip-path:inset(0 0 100% 0)}to{clip-path:inset(-30% -5% -30% -5%)}}
+@keyframes hero-stage{from{opacity:0;scale:.5;rotate:-40deg}}
+@keyframes fillin-b{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+@media (prefers-reduced-motion: reduce){
+  html.booted header.nav,html.booted .hero .status,html.booted .hero h1 .l1,html.booted .hero h1 .l2,html.booted .hero h1 .l2 .fill,
+  html.booted .hero .role,html.booted .hero .intro,html.booted .hero .cta .btn,html.booted .hero .stat,html.booted .hero .coin-stage{animation-delay:0s!important}
+}
+
+/* hero exit: as you scroll past it, the hero drifts up and fades (scroll-driven, no JS).
+   A named timeline on .hero itself, because .hero's overflow:hidden would trap view(). */
+@media (prefers-reduced-motion: no-preference){
+  @supports (animation-timeline: view()){
+    .hero{view-timeline:--hero block}
+    .hero-grid{animation:hero-exit linear both;animation-timeline:--hero;animation-range:exit 0% exit 95%}
+    @keyframes hero-exit{to{translate:0 -80px;scale:.96;opacity:.2}}
+    section.idle .hero-grid{animation-play-state:running!important}
+  }
+}
+
 /* Print / Save as PDF */
 @media print{
   @page{margin:12mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   /* full portfolio (downloadable PDF): show everything, drop chrome and effects */
   [data-reveal],[data-reveal].pending{opacity:1!important;animation:none!important;translate:none!important;scale:none!important;filter:none!important}
-  #progress,#cursor,.to-top,.toast,.spark,.mobile-menu,.menu-btn,.theme-btn,canvas,.map-ctrl,.map-hint,.mi-places{display:none!important}
+  #boot,#progress,#cursor,.to-top,.toast,.spark,.mobile-menu,.menu-btn,.theme-btn,canvas,.map-ctrl,.map-hint,.mi-places{display:none!important}
   header,.nav,nav.links{position:static!important}
   article,figure,.card{break-inside:avoid}
 

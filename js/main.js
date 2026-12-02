@@ -52,7 +52,36 @@ function scramble(el, dur){
     if(p<1) requestAnimationFrame(tick); else el.textContent = final;
   })(start);
 }
-$$("[data-scramble]").forEach(function(el,i){ setTimeout(function(){scramble(el, 1000)}, 120 + i*260); });
+/* ---------- boot intro → hero start ----------
+   The inline script in <head> decides whether the intro plays (html.boot). Here we open the
+   doors once ACCESS GRANTED finishes, or straight away on any click/key/scroll. */
+var heroStarted = false;
+function startHero(lead){
+  if(heroStarted) return; heroStarted = true;
+  $$("[data-scramble]").forEach(function(el,i){ setTimeout(function(){scramble(el, 1000)}, lead + 120 + i*260); });
+  setTimeout(function(){ $$("[data-count]").forEach(countUp); }, lead + 700);
+}
+(function(){
+  var boot = $("#boot");
+  if(!boot || !root.classList.contains("boot")){
+    if(boot) boot.remove();
+    if(!root.classList.contains("booted")) root.classList.add("booted");
+    startHero(300); return;
+  }
+  var sid = $(".bt-sid", boot); if(sid) sid.textContent = "SID:" + (Math.random().toString(16).slice(2,10) + "00000000").slice(0,8).toUpperCase();
+  var opened = false, events = ["click","keydown","wheel","touchstart"];
+  function open(){
+    if(opened) return; opened = true;
+    events.forEach(function(t){ removeEventListener(t, open, true); });
+    boot.classList.add("open");
+    root.classList.remove("boot"); root.classList.add("booted");
+    startHero(350);
+    setTimeout(function(){ boot.remove(); }, 1400);
+  }
+  $(".bt-grant", boot).addEventListener("animationend", function(e){ if(e.animationName === "grant-in") setTimeout(open, 300); });
+  events.forEach(function(t){ addEventListener(t, open, {capture:true, passive:true}); });
+  setTimeout(open, 4500);
+})();
 $(".logo").addEventListener("mouseenter", function(){
   var t = $("#logoText"); if(t.dataset.busy) return; t.dataset.busy = 1;
   var small = t.querySelector("small"); var base = t.firstChild; var fin = "suante";
@@ -83,7 +112,6 @@ function countUp(el){
   var st = performance.now(), d = 1400;
   (function t(n){ var p=Math.min(1,(n-st)/d), e=1-Math.pow(1-p,4); el.textContent = Math.round(to*e); if(p<1) requestAnimationFrame(t); })(st);
 }
-setTimeout(function(){ $$("[data-count]").forEach(countUp); }, 500);
 
 /* ---------- split headings ---------- */
 $$(".split").forEach(function(h){
@@ -501,6 +529,14 @@ if("IntersectionObserver" in window){
     es.forEach(function(en){ en.target.classList.toggle("idle", !en.isIntersecting); });
   },{rootMargin:"100px 0px"});
   $$("section").forEach(function(s){ idleIO.observe(s); });
+}
+
+/* ---------- section labels decrypt as they scroll into view ---------- */
+if(!RM && "IntersectionObserver" in window){
+  var ebIO = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ ebIO.unobserve(en.target); scramble(en.target, 700); } });
+  },{threshold:1});
+  $$("section.block .eyebrow").forEach(function(e){ ebIO.observe(e); });
 }
 
 })();
