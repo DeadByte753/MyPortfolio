@@ -454,7 +454,21 @@ html.rm :is(.o-ring,.node){animation:none!important}
 .mock .goal .bar{height:10px;border:2px solid #F4EEDC;margin-top:6px;position:relative}
 .mock .goal .bar::after{content:"";position:absolute;inset:1px;right:auto;width:62%;background:repeating-linear-gradient(90deg,#4ADE9B 0 6px,#2FB57A 6px 8px);animation:fillbar 2.4s .4s cubic-bezier(.2,.9,.2,1) both}
 @keyframes fillbar{from{width:0}}
-.mock-note{position:absolute;bottom:12px;right:14px;font:400 .66rem var(--f-mono);color:var(--faint);z-index:1}
+/* Finora pictures: the illustration keeps its space while a screenshot covers it, so the card never changes height */
+.mock-wrap{padding-bottom:64px}
+.mock-wrap > .mock,.fin-shot{grid-area:1/1}
+.mock-wrap.shots .mock{visibility:hidden}
+.fin-shot{position:relative;width:min(100%,580px);height:auto;border-radius:12px;border:3px solid #F4EEDC;box-shadow:8px 8px 0 #FF2D3C,0 30px 60px -20px rgba(0,0,0,.7);animation:fin-in .5s var(--ease-out) backwards,mock-float 5s .5s ease-in-out infinite}
+.fin-shot[hidden]{display:none}
+@keyframes fin-in{from{opacity:0;scale:.92;rotate:3deg}}
+.fin-next{position:absolute;inset:0;z-index:1;background:none;border:0;cursor:pointer}
+.fin-next:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
+.fin-bar{position:absolute;left:16px;right:16px;bottom:10px;z-index:2;min-height:36px;display:flex;align-items:center;gap:12px;font:400 .74rem var(--f-mono);color:var(--muted);pointer-events:none}
+.fin-count{margin-left:auto;white-space:nowrap}
+.fin-zoom{pointer-events:auto;flex:none;min-height:36px;padding:0 12px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);color:var(--fg);font:inherit;cursor:pointer;transition:border-color .2s}
+.fin-zoom[hidden]{display:none}
+.fin-zoom:hover{border-color:var(--accent)}
+.fin-zoom:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:900px){.feature{grid-template-columns:minmax(0,1fr)}.mock-wrap{border-left:0;border-top:1px solid var(--line)}}
 @media (max-width:520px){.flist{grid-template-columns:minmax(0,1fr)}.feature-body{padding:26px}}
 

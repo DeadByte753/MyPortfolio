@@ -99,7 +99,7 @@
           <span class="l2"><span data-scramble>T. SUANTE</span><span class="fill" aria-hidden="true">T. SUANTE</span></span>
         </h1>
         <p class="role" aria-live="polite"><span class="mono">&gt;&nbsp;</span><b id="typed">IT Student</b><span class="caret"></span></p>
-        <p class="intro">Second-year <strong>BSIT student</strong> from Malinao, Aklan, building web and mobile apps with <strong>React, TypeScript, and Flutter</strong>.</p>
+        <p class="intro"><span data-year="word">Second</span>-year <strong>BSIT student</strong> from Malinao, Aklan, building web and mobile apps with <strong>React, TypeScript, and Flutter</strong>.</p>
         <p class="intro">Exploring <strong>cybersecurity</strong> through CTFs, ethical hacking, and hackathons across Western Visayas.</p>
         <div class="cta">
           <button class="btn primary mag" id="resumeBtn">
@@ -182,13 +182,13 @@
       </div>
       <div class="about-grid">
         <div class="about-text">
-          <p class="lead" data-reveal>2nd-year <mark>BS Information Technology</mark> student (Instructional System Technology) at Aklan State University – Kalibo.</p>
+          <p class="lead" data-reveal><span data-year>2nd</span>-year <mark>BS Information Technology</mark> student (Instructional System Technology) at Aklan State University – Kalibo.</p>
           <p data-reveal>I started by building: React interfaces, Flutter apps, and a full-stack budgeting app. CTF rounds at HackForGov and DICT's ethical hacking mentoring then pulled me toward security.</p>
           <p data-reveal>My goal: a career in <strong style="color:var(--fg)">cybersecurity</strong>, helping schools and local governments in the Visayas protect what they run.</p>
           <dl class="facts" data-reveal>
             <div><dt>Course</dt><dd>BS Information Technology</dd></div>
             <div><dt>Major</dt><dd>Instructional System Technology</dd></div>
-            <div><dt>Year</dt><dd>2nd Year</dd></div>
+            <div><dt>Year</dt><dd><span data-year>2nd</span> Year</dd></div>
             <div><dt>Hometown</dt><dd>Malinao, Aklan</dd></div>
           </dl>
           <div class="learning" data-reveal>
@@ -312,7 +312,7 @@
             </a>
           </div>
         </div>
-        <div class="mock-wrap" aria-label="Illustrative preview of the Finora dashboard">
+        <div class="mock-wrap" id="finShots" role="group" aria-label="Pictures of Finora">
           <div class="mock">
             <div class="mt"><span>FINORA</span><span>♥ LV.2</span></div>
             <div class="big">₱245.00</div>
@@ -323,7 +323,13 @@
             <div class="wal"><div>CASH<b>₱820</b></div><div>GCASH<b>₱1,450</b></div></div>
             <div class="goal">GOAL: NEW LAPTOP · 62%<div class="bar"></div></div>
           </div>
-          <span class="mock-note">Illustration · sample figures</span>
+          <img class="fin-shot" id="finShot" width="1600" height="1000" alt="" hidden>
+          <button class="fin-next" id="finNext" type="button" aria-label="Show the next picture of Finora"></button>
+          <div class="fin-bar">
+            <span id="finCap" aria-live="polite">Click to see the real app</span>
+            <button class="fin-zoom" id="finZoom" type="button" hidden>Full size</button>
+            <span class="fin-count" id="finCount"></span>
+          </div>
         </div>
       </article>
 
@@ -543,7 +549,7 @@
         <div><h2 id="cvName">John Emmanuel T. Suante</h2><p>IT Student · Exploring the World of Cybersecurity</p></div>
         <div class="ct">suantejohnemmanuel@gmail.com<br>github.com/DeadByte753<br>Malinao, Aklan, Philippines</div>
       </div>
-      <div class="cv-sec"><h4>Education</h4><ul><li><b>BS Information Technology</b>, major in Instructional System Technology <span>· Aklan State University – Kalibo · 2nd Year</span></li></ul></div>
+      <div class="cv-sec"><h4>Education</h4><ul><li><b>BS Information Technology</b>, major in Instructional System Technology <span>· Aklan State University – Kalibo · <span data-year>2nd</span> Year</span></li></ul></div>
       <div class="cv-sec"><h4>Skills</h4><ul>
         <li><b>Languages:</b> <span>TypeScript, JavaScript, Java, Dart, Python</span></li>
         <li><b>Web &amp; Mobile:</b> <span>React, Next.js, Expo / React Native, HTML, CSS, Tailwind CSS, Supabase, Flask, Flutter</span></li>

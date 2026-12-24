@@ -46,6 +46,15 @@ function cssVar(n){ return getComputedStyle(root).getPropertyValue(n).trim(); }
   });
 })();
 
+/* ---------- year level: 2nd year in school year 2026-27, moves up every August, stops at 4th ---------- */
+var YEAR = (function(){
+  var p = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit"}).format(new Date()).split("-");
+  var schoolYear = +p[0] - (+p[1] < 8 ? 1 : 0);
+  return Math.min(4, Math.max(2, schoolYear - 2024));
+})();
+var YEAR_SHORT = {2:"2nd",3:"3rd",4:"4th"}[YEAR], YEAR_WORD = {2:"Second",3:"Third",4:"Fourth"}[YEAR];
+$$("[data-year]").forEach(function(el){ el.textContent = el.dataset.year==="word" ? YEAR_WORD : YEAR_SHORT; });
+
 /* ---------- mobile menu ---------- */
 var menuBtn = $("#menuBtn"), mm = $("#mobileMenu");
 menuBtn.addEventListener("click", function(){ var o = mm.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
@@ -399,7 +408,7 @@ if(!RM) document.addEventListener("pointerdown", function(e){
   var P='<span class="p">deadbyte@asu-kalibo</span><span class="m">:~$</span> ';
   var L=[
     ["cmd","whoami"],
-    ["out",'John Emmanuel T. Suante <span class="m">·</span> BSIT 2nd year <span class="m">·</span> Malinao, Aklan'],
+    ["out",'John Emmanuel T. Suante <span class="m">·</span> BSIT '+YEAR_SHORT+' year <span class="m">·</span> Malinao, Aklan'],
     ["cmd","cat stack.json"],
     ["out",'{'],
     ["out",'  <span class="k">"languages"</span>: [<span class="s">"TypeScript"</span>, <span class="s">"JavaScript"</span>, <span class="s">"Java"</span>, <span class="s">"Dart"</span>, <span class="s">"Python"</span>],'],
@@ -455,6 +464,37 @@ document.addEventListener("click", function(e){
   var t = e.target.closest("[data-lb]"); if(!t) return;
   $("#lbImg").src = t.dataset.lb; $("#lbImg").alt = t.dataset.cap || ""; $("#lbCap").textContent = t.dataset.cap || ""; openModal(lb);
 });
+
+/* ---------- Finora pictures: each click shows the next one, then back to the illustration ---------- */
+(function(){
+  var SHOTS = [
+    ["dashboard","Dashboard: safe to spend today"], ["wallets","Wallets: cash, GCash and bank"],
+    ["transactions","Transactions: every peso in and out"], ["budgets","Budgets: limits and alerts"],
+    ["savings","Savings goals: are you on pace?"], ["owed","Who owes me: split bills"],
+    ["recurring","Recurring: allowance and bills"], ["login","Sign in"]
+  ];
+  var wrap = $("#finShots"), img = $("#finShot"), cap = $("#finCap"), count = $("#finCount"), zoom = $("#finZoom"), at = 0;
+  function src(i){ return "assets/images/finora/"+SHOTS[i-1][0]+".webp"; }
+  function preload(i){ if(i<=SHOTS.length) new Image().src = src(i); }
+  function show(i){
+    var pic = i>0;
+    wrap.classList.toggle("shots", pic); img.hidden = zoom.hidden = !pic;
+    count.textContent = (i+1)+" / "+(SHOTS.length+1);
+    cap.textContent = pic ? SHOTS[i-1][1] : "Click to see the real app";
+    if(!pic) return;
+    img.src = src(i); img.alt = "Finora screenshot with sample data. "+SHOTS[i-1][1];
+    zoom.dataset.lb = src(i); zoom.dataset.cap = "Finora · "+SHOTS[i-1][1]+" · sample data";
+    preload(i+1);
+  }
+  $("#finNext").addEventListener("click", function(){
+    at = (at+1)%(SHOTS.length+1);
+    img.hidden = true; void wrap.offsetWidth;
+    show(at);
+  });
+  wrap.addEventListener("pointerenter", function(){ preload(1); }, {once:true});
+  show(0);
+})();
+
 var resume = $("#resume");
 $("#resumeBtn").addEventListener("click", function(){ openModal(resume); });
 $("#pdfCv").addEventListener("click", function(){
