@@ -241,7 +241,7 @@ header.nav.scrolled{border-bottom-color:var(--line)}
 .coin-cap.swap{opacity:0;transform:translateY(6px)}
 .coin-cap b{font:600 1rem var(--f-display);letter-spacing:-.01em}
 .coin-cap span{font:400 .74rem var(--f-mono);color:var(--muted)}
-@media (prefers-reduced-motion: reduce){.r-sweep,.r-pulse,.r-nodes .halo{display:none}}
+html.rm :is(.r-sweep,.r-pulse,.r-nodes .halo){display:none}
 
 /* marquee */
 .marquee{border-block:1px solid var(--line);background:var(--bg-2);overflow:hidden;padding-block:18px;position:relative}
@@ -420,7 +420,7 @@ section.block{padding-block:110px 40px}
 .term-body .cur{display:inline-block;width:.55em;height:1.1em;background:#FF2D3C;vertical-align:-.2em;animation:blink 1s steps(1) infinite}
 @media (max-width:980px){.sk-grid{grid-template-columns:minmax(0,1fr)}.orbit-card{position:relative;top:0}}
 @media (max-width:560px){.sk-row{grid-template-columns:auto minmax(0,1fr)}.sk-count{display:none}.sk-cat.on,.sk-cat.peek,.sk-cat:hover{transform:none}}
-@media (prefers-reduced-motion: reduce){.o-ring,.node{animation:none!important}}
+html.rm :is(.o-ring,.node){animation:none!important}
 
 /* projects */
 .feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;padding:0}
@@ -644,11 +644,20 @@ header.nav{background:color-mix(in srgb,var(--bg) 94%,transparent)}
 /* contact glow: rotate the layer with transform instead of repainting a conic gradient */
 .contact::before{--a:0deg;transform-origin:70% 30%;animation:spin 20s linear infinite!important}
 .coin-glow{filter:none;background:radial-gradient(circle,color-mix(in srgb,var(--rd) 55%,transparent) 0%,transparent 66%)}
-@media (prefers-reduced-motion: reduce){
-  :not(#boot *),:not(#boot *)::before,:not(#boot *)::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  html{scroll-behavior:auto}
-  .scan{display:none}
+html.rm :not(#boot *),html.rm :not(#boot *)::before,html.rm :not(#boot *)::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+html.rm{scroll-behavior:auto}
+html.rm .scan{display:none}
+.motion-btn{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--accent);border-radius:11px;background:var(--bg-2);color:var(--fg);font:500 .76rem var(--f-mono);white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.motion-btn[hidden]{display:none}
+.motion-btn svg{width:16px;height:16px;flex:none}
+html.rm .motion-btn .pause,html:not(.rm) .motion-btn .play{display:none}
+.motion-btn:hover{background:var(--accent);color:#fff}
+.motion-btn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+@media (max-width:860px){
+  .motion-btn{margin-left:auto}
+  .motion-btn:not([hidden])+.theme-btn{margin-left:0}
 }
+@media (max-width:1000px){.motion-btn{width:40px;padding:0;justify-content:center}.motion-btn span{display:none}}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 
 /* Section animations: one-shot on scroll-in or on interaction, transform/opacity only */
@@ -764,8 +773,8 @@ h2.split em .ch,h2.split .hl .ch{animation:ch-wave 3.2s ease-in-out infinite;ani
 .ev-wrap:nth-child(odd).lit .tl-node::after{animation-delay:-1.2s}
 #panel-cert .cert .ph img{animation:kenburns 16s ease-in-out infinite alternate}
 @media (max-width:640px){.timeline::after{left:6px}}
-@media (prefers-reduced-motion: reduce){.map-card::before,.map-card::after,.timeline::after{display:none}}
-@media (prefers-reduced-motion: reduce){.core-wave{display:none!important}}
+html.rm .map-card::before,html.rm .map-card::after,html.rm .timeline::after{display:none}
+html.rm .core-wave{display:none!important}
 
 /* =====================================================================
    Boot intro (#boot in index.html). Timeline, all CSS:
@@ -863,20 +872,15 @@ html.booted .hero .coin-stage{animation:hero-stage 1.5s .42s cubic-bezier(.16,1,
 @keyframes hero-stage{from{opacity:0;scale:.5;rotate:-40deg}}
 @keyframes fillin-b{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 
-@media (prefers-reduced-motion: reduce){
-  html.booted header.nav,html.booted .hero .status,html.booted .hero h1 .l1,html.booted .hero h1 .l2,html.booted .hero h1 .l2 .fill,
-  html.booted .hero .role,html.booted .hero .intro,html.booted .hero .cta .btn,html.booted .hero .stat,html.booted .hero .coin-stage{animation-delay:0s!important}
-}
+html.rm.booted :is(header.nav,.hero .status,.hero h1 .l1,.hero h1 .l2,.hero h1 .l2 .fill,.hero .role,.hero .intro,.hero .cta .btn,.hero .stat,.hero .coin-stage){animation-delay:0s!important}
 
 /* hero exit: as you scroll past it, the hero drifts up and fades (scroll-driven, no JS).
    A named timeline on .hero itself, because .hero's overflow:hidden would trap view(). */
-@media (prefers-reduced-motion: no-preference){
-  @supports (animation-timeline: view()){
-    .hero{view-timeline:--hero block}
-    .hero-grid{animation:hero-exit linear both;animation-timeline:--hero;animation-range:exit 0% exit 95%}
-    @keyframes hero-exit{to{translate:0 -80px;scale:.96;opacity:.2}}
-    section.idle .hero-grid{animation-play-state:running!important}
-  }
+@supports (animation-timeline: view()){
+  .hero{view-timeline:--hero block}
+  html:not(.rm) .hero-grid{animation:hero-exit linear both;animation-timeline:--hero;animation-range:exit 0% exit 95%}
+  @keyframes hero-exit{to{translate:0 -80px;scale:.96;opacity:.2}}
+  section.idle .hero-grid{animation-play-state:running!important}
 }
 
 /* Print / Save as PDF */
@@ -885,7 +889,7 @@ html.booted .hero .coin-stage{animation:hero-stage 1.5s .42s cubic-bezier(.16,1,
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   /* full portfolio (downloadable PDF): show everything, drop chrome and effects */
   [data-reveal],[data-reveal].pending{opacity:1!important;animation:none!important;translate:none!important;scale:none!important;filter:none!important}
-  #boot,#progress,#cursor,.to-top,.toast,.spark,.mobile-menu,.menu-btn,.theme-btn,canvas,.map-ctrl,.map-hint,.mi-places{display:none!important}
+  #boot,#progress,#cursor,.to-top,.toast,.spark,.mobile-menu,.menu-btn,.theme-btn,.motion-btn,canvas,.map-ctrl,.map-hint,.mi-places{display:none!important}
   header,.nav,nav.links{position:static!important}
   article,figure,.card{break-inside:avoid}
 

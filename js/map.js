@@ -10,7 +10,7 @@ var card = document.querySelector(".map-card"), cv = document.getElementById("ma
 if(!card || !cv || !cv.getContext || !window.Path2D) return;
 
 var BASE = ((document.currentScript && document.currentScript.src) || "js/map.js").replace(/[^\/]*$/, "");
-var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+var RM = document.documentElement.classList.contains("rm");
 var root = document.documentElement, ctx = cv.getContext("2d");
 var LS = "letterSpacing" in ctx;
 var q = function(s){ return card.querySelector(s); };

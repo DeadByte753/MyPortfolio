@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var RM = document.documentElement.classList.contains("rm");
 var FINE = window.matchMedia("(pointer: fine)").matches;
 var root = document.documentElement;
 var $ = function(s,c){return (c||document).querySelector(s)};
@@ -29,6 +29,22 @@ $("#themeBtn").addEventListener("click", function(e){
 });
 new MutationObserver(themeChanged).observe(root,{attributes:true,attributeFilter:["data-theme"]});
 function cssVar(n){ return getComputedStyle(root).getPropertyValue(n).trim(); }
+
+/* ---------- motion switch: only offered when the device asks for reduced motion ---------- */
+(function(){
+  var b = $("#motionBtn");
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var label = RM ? "Turn on animations" : "Turn off animations";
+  $("span", b).textContent = label; b.title = label; b.setAttribute("aria-label", label);
+  b.hidden = false;
+  b.addEventListener("click", function(){
+    try{
+      if(RM){ localStorage.setItem("je-motion","on"); sessionStorage.removeItem("je-boot"); scrollTo(0,0); }
+      else localStorage.removeItem("je-motion");
+    }catch(e){ return; }
+    location.reload();
+  });
+})();
 
 /* ---------- mobile menu ---------- */
 var menuBtn = $("#menuBtn"), mm = $("#mobileMenu");
