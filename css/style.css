@@ -458,9 +458,11 @@ html.rm :is(.o-ring,.node){animation:none!important}
 .mock-wrap{padding-bottom:64px}
 .mock-wrap > .mock,.fin-shot{grid-area:1/1}
 .mock-wrap.shots .mock{visibility:hidden}
-.fin-shot{position:relative;width:min(100%,580px);height:auto;border-radius:12px;border:3px solid #F4EEDC;box-shadow:8px 8px 0 #FF2D3C,0 30px 60px -20px rgba(0,0,0,.7);animation:fin-in .5s var(--ease-out) backwards,mock-float 5s .5s ease-in-out infinite}
+.fin-shot{position:relative;width:min(100%,580px);height:auto;border-radius:12px;border:3px solid #F4EEDC;box-shadow:8px 8px 0 #FF2D3C,0 30px 60px -20px rgba(0,0,0,.7);animation:mock-float 5s ease-in-out infinite}
 .fin-shot[hidden]{display:none}
-@keyframes fin-in{from{opacity:0;scale:.92;rotate:3deg}}
+.mock-wrap > .fin-ghost{visibility:visible!important;pointer-events:none}
+.fin-ghost,.fin-ghost *,.fin-ghost *::after{animation:none!important}
+.mock-wrap::after{content:"";position:absolute;inset:0 0 auto;height:90px;pointer-events:none;opacity:0;border-bottom:2px solid var(--accent);background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 32%,transparent))}
 .fin-next{position:absolute;inset:0;z-index:1;background:none;border:0;cursor:pointer}
 .fin-next:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
 .fin-bar{position:absolute;left:16px;right:16px;bottom:10px;z-index:2;min-height:36px;display:flex;align-items:center;gap:12px;font:400 .74rem var(--f-mono);color:var(--muted);pointer-events:none}

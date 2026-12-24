@@ -486,10 +486,35 @@ document.addEventListener("click", function(e){
     zoom.dataset.lb = src(i); zoom.dataset.cap = "Finora · "+SHOTS[i-1][1]+" · sample data";
     preload(i+1);
   }
+  /* element.animate() is not shortened by the html.rm CSS rule, so each click always gets feedback:
+     a short slide and fade under reduced motion, the full card throw otherwise. */
+  var mock = $(".mock", wrap), running = [];
+  function swap(i){
+    running.forEach(function(a){ a.cancel(); }); running = [];
+    $$(".fin-ghost", wrap).forEach(function(g){ g.remove(); });
+    var old = img.hidden ? mock : img, ghost = old.cloneNode(true), base = getComputedStyle(old);
+    ghost.removeAttribute("id"); ghost.setAttribute("aria-hidden","true"); ghost.classList.add("fin-ghost");
+    ghost.style.translate = base.translate;
+    var turn = base.transform==="none" ? "" : " "+base.transform;
+    show(i);
+    wrap.insertBefore(ghost, $("#finNext"));
+    var out = ghost.animate(RM
+      ? [{opacity:1},{opacity:0,transform:"translateX(-48px)"+turn}]
+      : [{opacity:1},{opacity:1,offset:.55},{opacity:0,transform:"translate(-115%,-6%) rotate(-16deg)"+turn}],
+      {duration:RM?300:560, easing:"cubic-bezier(.5,0,.75,.4)", fill:"forwards"});
+    out.onfinish = function(){ ghost.remove(); };
+    running.push(out, (i ? img : mock).animate(RM
+      ? [{opacity:0,transform:"translateX(48px)"}, {}]
+      : [{opacity:0,transform:"translate(45%,8%) rotate(12deg) scale(.7)"}, {opacity:1,offset:.5}, {}],
+      {duration:RM?380:760, delay:RM?80:120, easing:"cubic-bezier(.2,1.25,.35,1)", fill:"backwards"}));
+    if(!RM) running.push(wrap.animate([{opacity:1,transform:"translateY(-90px)"},{opacity:1,offset:.85},{opacity:0,transform:"translateY("+wrap.offsetHeight+"px)"}],
+      {duration:700, easing:"cubic-bezier(.4,0,.4,1)", pseudoElement:"::after"}));
+  }
   $("#finNext").addEventListener("click", function(){
-    at = (at+1)%(SHOTS.length+1);
-    img.hidden = true; void wrap.offsetWidth;
-    show(at);
+    var next = at = (at+1)%(SHOTS.length+1);
+    if(!next){ swap(0); return; }
+    var pic = new Image(), go = function(){ if(at===next) swap(next); };
+    pic.src = src(next); pic.decode().then(go, go);
   });
   wrap.addEventListener("pointerenter", function(){ preload(1); }, {once:true});
   show(0);
