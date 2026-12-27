@@ -119,12 +119,6 @@ header.nav.scrolled{border-bottom-color:var(--line)}
 .intro{margin-top:18px;max-width:56ch;color:var(--muted);font-size:1.06rem}
 .intro strong{color:var(--fg);font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;border-top:1px solid var(--line)}
-.stat{padding:18px 16px 0 0}
-.stat + .stat{padding-left:16px;border-left:1px solid var(--line)}
-.stat b{display:block;font:600 clamp(1.8rem,3.6vw,2.5rem)/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.stat b sup{font-size:.45em;color:var(--accent);vertical-align:top;margin-left:2px}
-.stat > span{font:400 .74rem/1.4 var(--f-mono);color:var(--muted);letter-spacing:.04em;display:block;margin-top:6px}
 
 /* avatar */
 .id-card{position:relative;justify-self:center;width:min(100%,380px)}
@@ -637,9 +631,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
   .about-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:560px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stat:nth-child(3){padding-left:0;border-left:0}
-  .stat:nth-child(n+3){border-top:1px solid var(--line);margin-top:16px}
   .chip-float{font-size:.68rem;padding:6px 9px}
   .coin-stage{width:min(92%,330px)}
   .r-hud{font-size:.54rem;letter-spacing:.1em}.r-hud.tr{display:none}
@@ -760,7 +751,6 @@ h2.split em .ch,h2.split .hl .ch{animation:ch-wave 3.2s ease-in-out infinite;ani
 .learn-row:nth-child(3) i{animation-delay:-.6s}.learn-row:nth-child(4) i{animation-delay:-1.2s}.learn-row:nth-child(5) i{animation-delay:-1.8s}
 .about-text mark{background-image:linear-gradient(var(--accent-soft),var(--accent-soft));background-repeat:no-repeat;background-size:100% 100%;animation:mark-pulse 4s ease-in-out infinite}
 @keyframes mark-pulse{0%,100%{background-size:100% 100%}50%{background-size:100% 40%;background-position:0 100%}}
-.stat{transition:translate .4s var(--ease-out)}.stat:hover{translate:0 -4px}
 
 /* contact: window dots light in turn, social icons float, arrows nudge */
 .cx-bar i{animation:dot-seq 3s ease-in-out infinite}
@@ -892,10 +882,6 @@ html.booted .hero .intro + .intro{animation-delay:.82s}
 html.booted .hero .cta .btn{animation:hero-in .7s .9s var(--ease-out) backwards}
 html.booted .hero .cta .btn:nth-child(2){animation-delay:.96s}
 html.booted .hero .cta .btn:nth-child(3){animation-delay:1.02s}
-html.booted .hero .stat{animation:hero-in .7s 1.08s var(--ease-out) backwards}
-html.booted .hero .stat:nth-child(2){animation-delay:1.14s}
-html.booted .hero .stat:nth-child(3){animation-delay:1.2s}
-html.booted .hero .stat:nth-child(4){animation-delay:1.26s}
 html.booted .hero .coin-stage{animation:hero-stage 1.5s .42s cubic-bezier(.16,1,.3,1) backwards}
 @keyframes hero-in{from{opacity:0;translate:0 22px}}
 @keyframes hero-drop{from{opacity:0;translate:0 -100%}}
@@ -903,7 +889,7 @@ html.booted .hero .coin-stage{animation:hero-stage 1.5s .42s cubic-bezier(.16,1,
 @keyframes hero-stage{from{opacity:0;scale:.5;rotate:-40deg}}
 @keyframes fillin-b{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 
-html.rm.booted :is(header.nav,.hero .status,.hero h1 .l1,.hero h1 .l2,.hero h1 .l2 .fill,.hero .role,.hero .intro,.hero .cta .btn,.hero .stat,.hero .coin-stage){animation-delay:0s!important}
+html.rm.booted :is(header.nav,.hero .status,.hero h1 .l1,.hero h1 .l2,.hero h1 .l2 .fill,.hero .role,.hero .intro,.hero .cta .btn,.hero .coin-stage){animation-delay:0s!important}
 
 /* hero exit: as you scroll past it, the hero drifts up and fades (scroll-driven, no JS).
    A named timeline on .hero itself, because .hero's overflow:hidden would trap view(). */

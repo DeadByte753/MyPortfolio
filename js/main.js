@@ -84,7 +84,6 @@ var heroStarted = false;
 function startHero(lead){
   if(heroStarted) return; heroStarted = true;
   $$("[data-scramble]").forEach(function(el,i){ setTimeout(function(){scramble(el, 1000)}, lead + 120 + i*260); });
-  setTimeout(function(){ $$("[data-count]").forEach(countUp); }, lead + 700);
 }
 (function(){
   var boot = $("#boot");
@@ -129,13 +128,6 @@ if(!RM){
     else { var nw = roles[ri]; ci++; typed.textContent = nw.slice(0,ci); if(ci>=nw.length){ del=true; setTimeout(loop, 2200); } else setTimeout(loop, 62); }
   })();
   setTimeout(function(){},0);
-}
-
-/* ---------- counters ---------- */
-function countUp(el){
-  var to = +el.dataset.count; if(RM) return;
-  var st = performance.now(), d = 1400;
-  (function t(n){ var p=Math.min(1,(n-st)/d), e=1-Math.pow(1-p,4); el.textContent = Math.round(to*e); if(p<1) requestAnimationFrame(t); })(st);
 }
 
 /* ---------- split headings ---------- */
