@@ -448,7 +448,7 @@ html.rm :is(.o-ring,.node){animation:none!important}
 .mock .goal .bar{height:10px;border:2px solid #F4EEDC;margin-top:6px;position:relative}
 .mock .goal .bar::after{content:"";position:absolute;inset:1px;right:auto;width:62%;background:repeating-linear-gradient(90deg,#4ADE9B 0 6px,#2FB57A 6px 8px);animation:fillbar 2.4s .4s cubic-bezier(.2,.9,.2,1) both}
 @keyframes fillbar{from{width:0}}
-/* Finora pictures: the illustration keeps its space while a screenshot covers it, so the card never changes height */
+/* Project pictures (Finora, Rekey): the illustration keeps its space while a screenshot covers it, so the card never changes height */
 .mock-wrap{padding-bottom:64px}
 .mock-wrap > .mock,.fin-shot{grid-area:1/1}
 .mock-wrap.shots .mock{visibility:hidden}

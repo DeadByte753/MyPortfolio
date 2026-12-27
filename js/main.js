@@ -457,39 +457,35 @@ document.addEventListener("click", function(e){
   $("#lbImg").src = t.dataset.lb; $("#lbImg").alt = t.dataset.cap || ""; $("#lbCap").textContent = t.dataset.cap || ""; openModal(lb);
 });
 
-/* ---------- Finora pictures: each click shows the next one, then back to the illustration ---------- */
-(function(){
-  var SHOTS = [
-    ["dashboard","Dashboard: safe to spend today"], ["wallets","Wallets: cash, GCash and bank"],
-    ["transactions","Transactions: every peso in and out"], ["budgets","Budgets: limits and alerts"],
-    ["savings","Savings goals: are you on pace?"], ["owed","Who owes me: split bills"],
-    ["recurring","Recurring: allowance and bills"], ["login","Sign in"]
-  ];
-  var wrap = $("#finShots"), img = $("#finShot"), cap = $("#finCap"), count = $("#finCount"), zoom = $("#finZoom"), at = 0;
-  function src(i){ return "assets/images/finora/"+SHOTS[i-1][0]+".webp"; }
+/* ---------- project pictures: each click shows the next one ----------
+   Picture 0 is the drawn illustration (.mock) if the card has one; pictures 1 and up come from `shots`. */
+function gallery(wrap, name, dir, SHOTS){
+  var img = $(".fin-shot", wrap), cap = $(".fin-cap", wrap), count = $(".fin-count", wrap), zoom = $(".fin-zoom", wrap), btn = $(".fin-next", wrap), mock = $(".mock", wrap);
+  var first = mock ? 0 : 1, total = SHOTS.length+1-first, at = first, hint = cap.textContent;
+  function src(i){ return "assets/images/"+dir+"/"+SHOTS[i-1][0]+".webp"; }
   function preload(i){ if(i<=SHOTS.length) new Image().src = src(i); }
   function show(i){
     var pic = i>0;
     wrap.classList.toggle("shots", pic); img.hidden = zoom.hidden = !pic;
-    count.textContent = (i+1)+" / "+(SHOTS.length+1);
-    cap.textContent = pic ? SHOTS[i-1][1] : "Click to see the real app";
+    count.textContent = (i-first+1)+" / "+total;
+    cap.textContent = pic ? SHOTS[i-1][1] : hint;
     if(!pic) return;
-    img.src = src(i); img.alt = "Finora screenshot with sample data. "+SHOTS[i-1][1];
-    zoom.dataset.lb = src(i); zoom.dataset.cap = "Finora · "+SHOTS[i-1][1]+" · sample data";
+    img.src = src(i); img.alt = name+" screenshot with sample data. "+SHOTS[i-1][1];
+    zoom.dataset.lb = src(i); zoom.dataset.cap = name+" · "+SHOTS[i-1][1]+" · sample data";
     preload(i+1);
   }
   /* element.animate() is not shortened by the html.rm CSS rule, so each click always gets feedback:
      a short slide and fade under reduced motion, the full card throw otherwise. */
-  var mock = $(".mock", wrap), running = [];
+  var running = [];
   function swap(i){
     running.forEach(function(a){ a.cancel(); }); running = [];
     $$(".fin-ghost", wrap).forEach(function(g){ g.remove(); });
     var old = img.hidden ? mock : img, ghost = old.cloneNode(true), base = getComputedStyle(old);
-    ghost.removeAttribute("id"); ghost.setAttribute("aria-hidden","true"); ghost.classList.add("fin-ghost");
+    ghost.setAttribute("aria-hidden","true"); ghost.classList.add("fin-ghost");
     ghost.style.translate = base.translate;
     var turn = base.transform==="none" ? "" : " "+base.transform;
     show(i);
-    wrap.insertBefore(ghost, $("#finNext"));
+    wrap.insertBefore(ghost, btn);
     var out = ghost.animate(RM
       ? [{opacity:1},{opacity:0,transform:"translateX(-48px)"+turn}]
       : [{opacity:1},{opacity:1,offset:.55},{opacity:0,transform:"translate(-115%,-6%) rotate(-16deg)"+turn}],
@@ -502,15 +498,26 @@ document.addEventListener("click", function(e){
     if(!RM) running.push(wrap.animate([{opacity:1,transform:"translateY(-90px)"},{opacity:1,offset:.85},{opacity:0,transform:"translateY("+wrap.offsetHeight+"px)"}],
       {duration:700, easing:"cubic-bezier(.4,0,.4,1)", pseudoElement:"::after"}));
   }
-  $("#finNext").addEventListener("click", function(){
-    var next = at = (at+1)%(SHOTS.length+1);
+  btn.addEventListener("click", function(){
+    var next = at = first + (at-first+1)%total;
     if(!next){ swap(0); return; }
     var pic = new Image(), go = function(){ if(at===next) swap(next); };
     pic.src = src(next); pic.decode().then(go, go);
   });
-  wrap.addEventListener("pointerenter", function(){ preload(1); }, {once:true});
-  show(0);
-})();
+  wrap.addEventListener("pointerenter", function(){ preload(first+1); }, {once:true});
+  if(mock) show(0);
+}
+gallery($("#finShots"), "Finora", "finora", [
+  ["dashboard","Dashboard: safe to spend today"], ["wallets","Wallets: cash, GCash and bank"],
+  ["transactions","Transactions: every peso in and out"], ["budgets","Budgets: limits and alerts"],
+  ["savings","Savings goals: are you on pace?"], ["owed","Who owes me: split bills"],
+  ["recurring","Recurring: allowance and bills"], ["login","Sign in"]
+]);
+gallery($("#rekeyShots"), "Rekey", "rekey", [
+  ["home","Home: ten rings, one password"], ["rings","Your lock: 6 of 10 rings set"],
+  ["challenges","This week's ten challenges"], ["puzzle","A challenge page"],
+  ["leaderboard","Leaderboard: points and streaks"]
+]);
 
 var resume = $("#resume");
 $("#resumeBtn").addEventListener("click", function(){ openModal(resume); });

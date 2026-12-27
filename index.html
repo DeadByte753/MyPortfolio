@@ -282,7 +282,7 @@
     <div class="wrap">
       <div class="head">
         <div><span class="eyebrow">Projects</span><h2 class="split">Things I've <em>shipped.</em></h2></div>
-        <p data-reveal>A full-stack app of my own, a live tourism map for Aklan, and team builds made under hackathon deadlines.</p>
+        <p data-reveal>Full-stack apps of my own, a live tourism map for Aklan, and team builds made under hackathon deadlines.</p>
       </div>
 
       <article class="card feature" data-reveal>
@@ -317,12 +317,12 @@
             <div class="wal"><div>CASH<b>₱820</b></div><div>GCASH<b>₱1,450</b></div></div>
             <div class="goal">GOAL: NEW LAPTOP · 62%<div class="bar"></div></div>
           </div>
-          <img class="fin-shot" id="finShot" width="1600" height="1000" alt="" hidden>
-          <button class="fin-next" id="finNext" type="button" aria-label="Show the next picture of Finora"></button>
+          <img class="fin-shot" width="1600" height="1000" alt="" hidden>
+          <button class="fin-next" type="button" aria-label="Show the next picture of Finora"></button>
           <div class="fin-bar">
-            <span id="finCap" aria-live="polite">Click to see the real app</span>
-            <button class="fin-zoom" id="finZoom" type="button" hidden>Full size</button>
-            <span class="fin-count" id="finCount"></span>
+            <span class="fin-cap" aria-live="polite">Click to see the real app</span>
+            <button class="fin-zoom" type="button" hidden>Full size</button>
+            <span class="fin-count"></span>
           </div>
         </div>
       </article>
@@ -353,6 +353,38 @@
         <div class="mock-wrap ak-wrap">
           <button class="ak-map" type="button" data-lb="assets/images/betteraklan/map.webp" data-cap="BetterAklan · Interactive tourism map of Aklan"><img src="assets/images/betteraklan/map.webp" width="1221" height="945" alt="BetterAklan tourism map showing the towns of Aklan with numbered groups of places, and layers for places, festivals, accommodations and local products" loading="lazy"></button>
           <button class="ak-phone" type="button" data-lb="assets/images/betteraklan/phone.webp" data-cap="BetterAklan · The tourism map on a phone"><img src="assets/images/betteraklan/phone.webp" width="780" height="1420" alt="The same BetterAklan tourism map on a phone screen" loading="lazy"></button>
+        </div>
+      </article>
+
+      <article class="card feature" data-reveal>
+        <div class="feature-body">
+          <div class="tagrow"><span class="tag">Cybersecurity · CTF site</span><span class="tag amber">Solo project</span></div>
+          <h3>Rekey</h3>
+          <p>A weekly Capture the Flag site for people learning ethical hacking. Players solve ten small puzzles, and each flag they find turns one ring of a giant lock. Every Monday the rings scramble, the flags change, and the leaderboard starts again. <em>"Ten rings. One password. Until Monday."</em></p>
+          <ul class="flist">
+            <li><div><b>10 challenges</b> <span>web, crypto, forensics and code</span></div></li>
+            <li><div><b>Personal flags</b> <span>different for every player, every week</span></div></li>
+            <li><div><b>Leaderboard</b> <span>with points and weekly streaks</span></div></li>
+            <li><div><b>Learn as you go</b> <span>each solve explains why it worked</span></div></li>
+            <li><div><b>Safe accounts</b> <span>scrypt passwords and email checks</span></div></li>
+            <li><div><b>Hardened</b> <span>rate limits and a strict script policy</span></div></li>
+          </ul>
+          <div class="tagrow"><span class="chip">TypeScript</span><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">PostgreSQL</span><span class="chip">Node.js</span></div>
+          <div class="feature-actions">
+            <a class="btn primary mag" href="https://github.com/DeadByte753/Rekey" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+        <div class="mock-wrap shots" id="rekeyShots" role="group" aria-label="Pictures of Rekey">
+          <img class="fin-shot" src="assets/images/rekey/home.webp" width="1600" height="1000" alt="Rekey home page: a giant ring lock under the words Ten rings. One password. Until Monday." loading="lazy">
+          <button class="fin-next" type="button" aria-label="Show the next picture of Rekey"></button>
+          <div class="fin-bar">
+            <span class="fin-cap" aria-live="polite">Click to see more of the site</span>
+            <button class="fin-zoom" type="button" data-lb="assets/images/rekey/home.webp" data-cap="Rekey · Home page">Full size</button>
+            <span class="fin-count">1 / 5</span>
+          </div>
         </div>
       </article>
 
@@ -581,6 +613,7 @@
       </ul></div>
       <div class="cv-sec"><h4>Projects</h4><ul>
         <li><b>Finora</b> <span>· Student budgeting app for web and mobile with wallets, budgets and savings goals (TypeScript, Next.js, Expo, Supabase, Tailwind)</span></li>
+        <li><b>Rekey</b> <span>· Weekly Capture the Flag site with ten hacking challenges, per-player flags and a leaderboard (TypeScript, Next.js, React, PostgreSQL)</span></li>
         <li><b>BetterAklan Tourism</b> <span>· Back End Engineer on a five-member team. Interactive tourism map of Aklan's 17 municipalities, live at betteraklan.org</span></li>
         <li><b>Tabang</b> <span>· Team build for KomsaiHack 2026: RiskReady</span></li>
       </ul></div>
